@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: magyar-kozlony-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 -k gthread -b 0.0.0.0:$PORT webapp:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: DAYS_BACK
+        value: "10"
+      - key: DAYS_FORWARD
+        value: "1"
+      - key: FEED_LIMIT
+        value: "40"
+      - key: MAX_ACTS
+        value: "5"
+      - key: CACHE_SECONDS
+        value: "600"
+      - key: AUTO_REFRESH_SECONDS
+        value: "300"

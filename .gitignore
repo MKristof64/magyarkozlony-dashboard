@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+data/
+output/
+tools/
+
+*.log
+*.zip
+
+site/
+dist/
+build/
