@@ -55,7 +55,7 @@ def main() -> None:
         model=os.getenv("OPENAI_MODEL", DEFAULT_MODEL),
         redownload=env_bool("REDOWNLOAD", False),
         cache_seconds=0,
-        auto_refresh_seconds=env_int("AUTO_REFRESH_SECONDS", 300),
+        auto_refresh_seconds=env_int("AUTO_REFRESH_SECONDS", 1800),
     )
 
     payload = get_dashboard_payload(args, force_refresh=True)

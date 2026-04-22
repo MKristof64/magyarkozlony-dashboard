@@ -902,7 +902,7 @@ def build_dashboard_runtime_args(
     model: str = DEFAULT_MODEL,
     redownload: bool = False,
     cache_seconds: int = 600,
-    auto_refresh_seconds: int = 300,
+    auto_refresh_seconds: int = 1800,
 ) -> argparse.Namespace:
     return argparse.Namespace(
         days_back=days_back,
@@ -1271,7 +1271,7 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
         Minden dátum külön ablakban jelenik meg. Megnyitáskor a rendszer újra megnézi a Magyar Közlöny feedjét, és a talált számokat ugyanúgy elemzi és összefoglalja. Ha holnap nyitod meg, a holnap megjelenő közlöny a saját napi ablakában ugyanígy meg fog jelenni.
       </p>
       <div class="toolbar">
-        <a class="button" href="/?refresh=1">Frissítés most</a>
+        <a class="button" href="?refresh=1">Frissítés most</a>
         <a class="button secondary" href="https://www.magyarkozlony.hu/" target="_blank" rel="noreferrer">Forrás megnyitása</a>
         <span class="muted">Utolsó generálás: {html.escape(payload['generated_at_label'])}</span>
       </div>
@@ -1892,7 +1892,7 @@ def render_dashboard_html_modern(payload: dict[str, Any], auto_refresh_seconds: 
         <span class="band-chip">automatikus friss feed-ellenőrzés</span>
       </div>
       <div class="toolbar">
-        <a class="button" href="/?refresh=1">Frissítés most</a>
+        <a class="button" href="?refresh=1">Frissítés most</a>
         <a class="button secondary" href="https://www.magyarkozlony.hu/" target="_blank" rel="noreferrer">Forrás megnyitása</a>
         <span class="auto-refresh-indicator"><span class="auto-refresh-dot"></span><span id="auto-refresh-label">Automatikus frissítés {auto_refresh_seconds} mp múlva</span></span>
         <span class="muted">Utolsó generálás: {html.escape(payload['generated_at_label'])}</span>
@@ -2064,7 +2064,7 @@ def build_parser() -> argparse.ArgumentParser:
     dashboard.add_argument("--model", default=DEFAULT_MODEL, help="OpenAI modell neve, ha van API kulcs.")
     dashboard.add_argument("--redownload", action="store_true", help="Mindig toltse le ujra a PDF-eket.")
     dashboard.add_argument("--cache-seconds", type=int, default=600, help="Ennyi masodpercig cache-elje a dashboardot.")
-    dashboard.add_argument("--auto-refresh-seconds", type=int, default=300, help="Ennyi masodpercenkent frissitse automatikusan a bongeszo nezetet.")
+    dashboard.add_argument("--auto-refresh-seconds", type=int, default=1800, help="Ennyi masodpercenkent frissitse automatikusan a bongeszo nezetet.")
     dashboard.add_argument("--open-browser", action="store_true", help="Indulaskor nyissa meg automatikusan a bongeszot.")
 
     return parser
